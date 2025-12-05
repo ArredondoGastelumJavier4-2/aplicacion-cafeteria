@@ -2,7 +2,7 @@ import 'package:http/http.dart' as http;
 
 class Api {
   // IP LOCAL DE TU PC → esta funciona porque ya la probamos
-  static const String baseUrl = "http://172.16.100.155:8000/api/";
+  static const String baseUrl = "http://172.16.100.117:8000/api/";
 
 
   // Headers con o sin token

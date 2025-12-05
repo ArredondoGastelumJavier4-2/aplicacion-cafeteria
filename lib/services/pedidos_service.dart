@@ -4,18 +4,26 @@ import 'package:morning_sun_cafe/utils/session.dart';
 import 'package:morning_sun_cafe/models/pedido.dart';
 
 class PedidosService {
+
   // ============================
   // Obtener lista de pedidos
   // ============================
   static Future<List<Pedido>> obtenerPedidos() async {
     final token = await Session.getToken();
 
+    print("TOKEN EN PEDIDOS ===> $token");
+
     final response = await Api.get("pedidos/", token: token);
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body) as List;
+    print("STATUS PEDIDOS ===> ${response.statusCode}");
+    print("BODY PEDIDOS ===> ${response.body}");
 
-      return data.map((p) => Pedido.fromListJson(p)).toList();
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+
+      if (data is! List) return [];
+
+      return data.map<Pedido>((p) => Pedido.fromListJson(p)).toList();
     } else {
       throw Exception("Error obteniendo pedidos");
     }
